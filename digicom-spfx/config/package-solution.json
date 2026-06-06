@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "digicom-sow-tool-client-side-solution",
+    "id": "18129eb1-5516-4eed-b407-d585dc37a042",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "digicom-sow-tool description"
+      },
+      "longDescription": {
+        "default": "digicom-sow-tool description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "digicom-sow-tool Feature",
+        "description": "The feature that activates elements of the digicom-sow-tool solution.",
+        "id": "3ccd9bde-c35c-4dcb-9ba1-b90b204f495c",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/digicom-sow-tool.sppkg"
+  }
+}

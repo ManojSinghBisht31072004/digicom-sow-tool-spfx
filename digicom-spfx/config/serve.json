@@ -1,0 +1,5 @@
+{
+  "port": 4321,
+  "https": true,
+  "initialPage": "https://scriptguru.sharepoint.com/_layouts/15/workbench.aspx"
+}

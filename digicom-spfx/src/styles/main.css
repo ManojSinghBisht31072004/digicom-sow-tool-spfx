@@ -1,0 +1,958 @@
+/* ─── SPFx Container Reset ─────────────────────────────── */
+.app {
+  all: initial;
+  font-family: -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: #f0f2f5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.app *, .app *::before, .app *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  --navy: #0f1b2d;
+  --orange: #f5a623;
+  --bg: #f0f2f5;
+  --white: #ffffff;
+  --border: #e0e3e8;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --radius: 8px;
+  --shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.app .app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ─── Header ────────────────────────────────────────────── */
+.app .header {
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 52px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.app .header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app .header-logo {
+  font-weight: 700;
+  font-size: 15px;
+  color: white;
+  letter-spacing: 0.3px;
+}
+
+.app .header-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255,255,255,0.25);
+}
+
+.app .header-title {
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+}
+
+.app .header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app .header-user {
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+}
+
+.app .btn-logout {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.app .btn-logout:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* ─── Buttons ───────────────────────────────────────────── */
+.app .btn-primary {
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.app .btn-primary:hover { background: #e0951f; }
+.app .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.app .btn-secondary {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.app .btn-secondary:hover { background: var(--bg); }
+
+.app .btn-back {
+  background: transparent;
+  border: none;
+  color: var(--navy);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.app .btn-back:hover { text-decoration: underline; }
+
+.app .btn-delete {
+  background: transparent;
+  border: 1px solid #fee2e2;
+  color: #dc2626;
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.app .btn-delete:hover { background: #fee2e2; }
+
+/* ─── Project List Page ─────────────────────────────────── */
+.app .project-list-page {
+  padding: 1.5rem;
+  background: var(--bg);
+  min-height: calc(100vh - 52px);
+}
+
+.app .project-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.app .page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.app .search-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.app .search-input {
+  flex: 1;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  background: white;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+}
+
+.app .search-input:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.app .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ─── Stage Groups ──────────────────────────────────────── */
+.app .stage-group { margin-bottom: 1.75rem; }
+
+.app .stage-group-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.app .stage-count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.app .stage-badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.app .stage-sales { background: #dbeafe; color: #1d4ed8; }
+.app .stage-design { background: #fef3c7; color: #d97706; }
+.app .stage-site-survey { background: #ede9fe; color: #7c3aed; }
+.app .stage-install { background: #dcfce7; color: #16a34a; }
+.app .stage-service { background: #fee2e2; color: #dc2626; }
+
+/* ─── Project Cards ─────────────────────────────────────── */
+.app .project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.875rem;
+}
+
+.app .project-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.125rem;
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s;
+  box-shadow: var(--shadow);
+}
+
+.app .project-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border-color: var(--orange);
+}
+
+.app .card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 3px;
+}
+
+.app .card-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.app .card-number {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  margin-left: 0.5rem;
+}
+
+.app .card-client {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 0.625rem;
+}
+
+.app .card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ─── Modal ─────────────────────────────────────────────── */
+.app .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.app .modal {
+  background: white;
+  border-radius: 12px;
+  padding: 1.75rem;
+  width: 460px;
+  max-width: 95vw;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.app .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.app .modal-header h2 {
+  font-size: 17px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.app .modal-close {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: inherit;
+}
+
+.app .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.app .form-group { margin-bottom: 0.875rem; }
+
+.app .form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.app .form-group input,
+.app .form-group select {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.app .form-group input:focus,
+.app .form-group select:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.app .form-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-bottom: 0.875rem;
+}
+
+/* ─── Project Detail ────────────────────────────────────── */
+.app .project-detail {
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+  min-height: calc(100vh - 52px);
+}
+
+.app .detail-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.875rem;
+}
+
+.app .detail-title-block {
+  flex: 1;
+  padding: 0 1rem;
+}
+
+.app .detail-client {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.app .detail-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+/* ─── Stage Progress ────────────────────────────────────── */
+.app .stage-progress {
+  display: flex;
+  align-items: center;
+  background: var(--navy);
+  border-radius: 10px;
+  padding: 0.625rem 1.25rem;
+  margin: 0.875rem 0 1.25rem;
+}
+
+.app .stage-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  font-family: inherit;
+}
+
+.app .stage-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transition: background 0.2s;
+}
+
+.app .stage-step.active .stage-dot { background: var(--orange); }
+.app .stage-step.done .stage-dot { background: rgba(255,255,255,0.6); }
+
+.app .stage-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.55);
+  white-space: nowrap;
+}
+
+.app .stage-step.active .stage-label {
+  color: white;
+  font-weight: 600;
+}
+
+/* ─── Tabs ──────────────────────────────────────────────── */
+.app .tab-bar {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 1.25rem;
+  background: white;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 0 0.5rem;
+}
+
+.app .tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 18px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+
+.app .tab-btn.active {
+  color: var(--navy);
+  border-bottom-color: var(--orange);
+  font-weight: 600;
+}
+
+.app .tab-btn:hover:not(.active) { color: var(--navy); }
+
+.app .tab-content { padding-bottom: 2rem; }
+
+/* ─── Section Cards ─────────────────────────────────────── */
+.app .section-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.125rem 1.375rem;
+  margin-bottom: 1.125rem;
+  box-shadow: var(--shadow);
+}
+
+.app .section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid var(--orange);
+  padding-left: 0.75rem;
+}
+
+.app .section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.app .section-badge {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.app .badge-sales { background: var(--orange); color: white; }
+
+.app .section-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 0.875rem;
+  line-height: 1.5;
+}
+
+.app .section-subheader {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin: 0.875rem 0 0.5rem;
+  text-transform: uppercase;
+}
+
+/* ─── Form Fields ───────────────────────────────────────── */
+.app .field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 4px;
+  margin-top: 0.75rem;
+}
+
+.app .field-input {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  background: white;
+  font-family: inherit;
+}
+
+.app .field-input:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.app .field-textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  resize: vertical;
+  min-height: 78px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.app .field-textarea.large { min-height: 96px; }
+
+.app .field-textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.app .field-select {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  background: white;
+  font-family: inherit;
+}
+
+.app .two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+}
+
+/* ─── Toggle Buttons ────────────────────────────────────── */
+.app .toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.app .toggle-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text);
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.app .toggle-btn.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.app .toggle-btn:hover:not(.active) { border-color: var(--orange); }
+
+/* ─── Toggle Switch ─────────────────────────────────────── */
+.app .toggle-switch-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.app .toggle-switch {
+  width: 38px;
+  height: 21px;
+  border-radius: 11px;
+  background: var(--border);
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.app .toggle-switch.on { background: var(--orange); }
+
+.app .toggle-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.app .toggle-switch.on .toggle-thumb { left: 19px; }
+
+/* ─── Contacts Grid ─────────────────────────────────────── */
+.app .contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.app .contact-block {
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fafafa;
+}
+
+.app .contact-role {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* ─── Save Row ──────────────────────────────────────────── */
+.app .save-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem 0 0.75rem;
+}
+
+/* ─── Note Input ────────────────────────────────────────── */
+.app .note-input {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.125rem;
+  margin-bottom: 0.875rem;
+  box-shadow: var(--shadow);
+}
+
+.app .note-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  font-size: 13px;
+  resize: vertical;
+  min-height: 78px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.app .note-textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.app .note-type-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.625rem 0;
+}
+
+.app .note-type-tag {
+  padding: 4px 11px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: white;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.app .note-type-tag.selected {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.app .note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.app .adding-as {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ─── Quick Capture ─────────────────────────────────────── */
+.app .quick-capture {
+  background: var(--navy);
+  border-radius: 10px;
+  padding: 0.875rem 1.125rem;
+  margin-bottom: 1.125rem;
+}
+
+.app .qc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255,255,255,0.65);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.625rem;
+}
+
+.app .qc-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.app .qc-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: rgba(255,255,255,0.07);
+  border: none;
+  color: rgba(255,255,255,0.85);
+  padding: 9px 13px;
+  border-radius: var(--radius);
+  margin-bottom: 0.4rem;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.app .qc-item:hover { background: rgba(255,255,255,0.14); }
+
+/* ─── Note Timeline ─────────────────────────────────────── */
+.app .note-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.app .note-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.875rem 1.125rem;
+  box-shadow: var(--shadow);
+}
+
+.app .note-system {
+  background: transparent;
+  border: 1px dashed var(--border);
+  box-shadow: none;
+}
+
+.app .note-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.app .note-author {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--navy);
+}
+
+.app .note-date {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.app .note-badge {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.app .badge-client-said { background: #dbeafe; color: #1d4ed8; }
+.app .badge-flag { background: #fee2e2; color: #dc2626; }
+.app .badge-timeline { background: #f3f4f6; color: #374151; }
+.app .badge-equipment { background: #dcfce7; color: #16a34a; }
+.app .badge-site-note { background: #ede9fe; color: #7c3aed; }
+.app .badge-decision { background: #fef3c7; color: #d97706; }
+.app .badge-action { background: #ffedd5; color: #ea580c; }
+
+.app .note-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.app .note-text-system {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app .loading-text,
+.app .empty-text {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0.875rem 0;
+}
+
+/* ─── SOW Tab ───────────────────────────────────────────── */
+.app .sow-tab { padding-bottom: 2rem; }
+
+.app .sow-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.app .sow-document {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.app .sow-main-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+  border-bottom: 3px solid var(--orange);
+  padding-bottom: 0.625rem;
+}
+
+.app .sow-section { margin-bottom: 1.75rem; }
+
+.app .sow-section h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.625rem;
+}
+
+.app .sow-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.app .sow-table th,
+.app .sow-table td {
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  text-align: left;
+}
+
+.app .sow-table th {
+  background: var(--navy);
+  color: white;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.app .sow-table tr:nth-child(even) td { background: #f9fafb; }
+
+/* ─── Print ─────────────────────────────────────────────── */
+@media print {
+  .app .header,
+  .app .detail-topbar,
+  .app .stage-progress,
+  .app .tab-bar,
+  .app .sow-actions,
+  .app .note-input,
+  .app .quick-capture { display: none !important; }
+  .app .sow-document { border: none; padding: 0; box-shadow: none; }
+}
+
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .app .two-col { grid-template-columns: 1fr; }
+  .app .contacts-grid { grid-template-columns: 1fr; }
+  .app .project-cards { grid-template-columns: 1fr; }
+  .app .sow-actions { flex-direction: column; }
+}
