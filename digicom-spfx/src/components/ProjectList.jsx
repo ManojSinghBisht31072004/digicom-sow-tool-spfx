@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import useProjects from "../hooks/useProjects";
+import React, { useState, useEffect } from "react";
+import { fetchProjects } from "../graph/projectsApi";
 import ProjectCard from "./ProjectCard";
 import NewProjectModal from "./NewProjectModal";
 import { sanitise } from "../utils/sanitise";
@@ -7,10 +7,41 @@ import { sanitise } from "../utils/sanitise";
 const STAGES = ["Sales", "Design", "Site Survey", "Install", "Service"];
 
 export default function ProjectList({ onSelectProject, account }) {
-  const { projects, loading, reload } = useProjects();
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [highestFirst, setHighestFirst] = useState(false);
   const [showModal, setShowModal] = useState(false);
+
+  async function reload() {
+    setLoading(true);
+
+    let attempts = 0;
+    const maxAttempts = 5;
+
+    while (attempts < maxAttempts) {
+      try {
+        const data = await fetchProjects();
+        setProjects(data || []);
+        setLoading(false);
+        return;
+      } catch (e) {
+        attempts++;
+        console.warn("Retrying fetchProjects — attempt " + attempts);
+        if (attempts < maxAttempts) {
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+        } else {
+          console.error("Failed to load projects. Please refresh.");
+          setLoading(false);
+        }
+      }
+    }
+  }
+
+  // Fetch projects automatically as soon as the component loads
+  useEffect(() => {
+    reload();
+  }, []);
 
   const safeProjects = Array.isArray(projects) ? projects : [];
   const filtered = safeProjects.filter((p) => {
@@ -39,6 +70,18 @@ export default function ProjectList({ onSelectProject, account }) {
     <main className="project-list-page">
       <div className="project-list-header">
         <h1 className="page-title">Projects</h1>
+        <button
+          className="btn-secondary"
+          onClick={reload}
+          disabled={loading}
+          style={{
+            marginRight: "1rem",
+            backgroundColor: "transparent",
+            color: "inherit",
+          }}
+        >
+          {loading ? "Refreshing..." : "↻ Refresh"}
+        </button>
         <button className="btn-primary" onClick={() => setShowModal(true)}>
           + New Project
         </button>
@@ -61,8 +104,6 @@ export default function ProjectList({ onSelectProject, account }) {
           Highest number first
         </label>
       </div>
-
-      {loading && <p className="loading-text">Loading projects...</p>}
 
       {STAGES.map((stage) => {
         const group = sorted.filter((p) => p.fields?.Stage === stage);
@@ -98,7 +139,7 @@ export default function ProjectList({ onSelectProject, account }) {
           onClose={() => setShowModal(false)}
           onCreated={() => {
             setShowModal(false);
-            reload();
+            reload(0);
           }}
         />
       )}
