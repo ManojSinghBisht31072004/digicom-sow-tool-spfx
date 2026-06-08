@@ -4,6 +4,7 @@ import {
   updateProject,
   deleteProject,
   createNote,
+  uploadProjectPhoto,
 } from "../graph/projectsApi";
 import StageProgressBar from "./StageProgressBar";
 import DetailsTab from "./tabs/DetailsTab";
@@ -22,6 +23,7 @@ export default function ProjectDetail({ projectId, onBack, account }) {
   const [project, setProject] = useState(null);
   const [activeTab, setActiveTab] = useState("details");
   const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -66,6 +68,25 @@ export default function ProjectDetail({ projectId, onBack, account }) {
   if (!project) return <div className="app-loading">Project not found.</div>;
 
   const f = project.fields || {};
+  const folderName =
+    `${sanitise(f.Title || "")} - ${sanitise(f.ProjectNumber || "")}`.trim();
+
+  async function handlePhotoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploading(true);
+    try {
+      await uploadProjectPhoto(folderName, file);
+      alert("Photo uploaded successfully!");
+    } catch (error) {
+      console.error("Failed to upload photo:", error);
+      alert("Failed to upload photo. Check console.");
+    } finally {
+      setUploading(false);
+      e.target.value = null; // reset file input
+    }
+  }
 
   return (
     <div className="project-detail">
@@ -109,23 +130,32 @@ export default function ProjectDetail({ projectId, onBack, account }) {
               <span className="section-title">PHOTOS</span>
             </div>
             <p className="section-hint">
-              Photos are stored in the SharePoint document library — one folder
-              per project named by project number.
+              Photos are stored in the SharePoint document library — folder:{" "}
+              <strong>{folderName}</strong>
             </p>
 
+            <div style={{ marginTop: "1rem", marginBottom: "1rem" }}>
+              <label
+                className="btn-primary"
+                style={{ cursor: "pointer", display: "inline-block" }}
+              >
+                {uploading ? "Uploading..." : "Upload Photo"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  style={{ display: "none" }}
+                  onChange={handlePhotoUpload}
+                  disabled={uploading}
+                />
+              </label>
+            </div>
+
             <a
-              href={
-                "https://scriptguru.sharepoint.com/sites/your-site/ProjectPhotos/" +
-                sanitise(f.ProjectNumber || "")
-              }
+              href={`https://scriptguru.sharepoint.com/sites/DigicomSOWTool/ProjectPhotos/Forms/AllItems.aspx?id=%2Fsites%2FDigicomSOWTool%2FProjectPhotos%2F${encodeURIComponent(folderName)}`}
               target="_blank"
               rel="noreferrer"
-              className="btn-primary"
-              style={{
-                display: "inline-block",
-                marginTop: "1rem",
-                textDecoration: "none",
-              }}
+              className="btn-secondary"
+              style={{ display: "inline-block", textDecoration: "none" }}
             >
               Open Photo Folder in SharePoint
             </a>
