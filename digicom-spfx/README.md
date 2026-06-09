@@ -495,3 +495,25 @@ All application data remains within the organization's Microsoft 365 tenant and 
 * Version History
 * Recycle Bin Recovery
 * Tenant Governance Policies
+
+
+*Build Commands
+*Development
+*cd D:\Projects\Digicom-SPFx\digicom-spfx
+
+nvm use 18.20.8
+
+$env:UV_THREADPOOL_SIZE=64
+$env:NODE_OPTIONS="--max-old-space-size=8192"
+gulp serve --nobrowser --nolint
+
+Workbench URL
+https://scriptguru.sharepoint.com/_layouts/15/workbench.aspx?debug=true&noredir=true&debugManifestsFile=https://localhost:4321/temp/manifests.js
+
+Production Build
+$env:NODE_OPTIONS="--max-old-space-size=8192"
+gulp bundle --ship
+gulp package-solution --ship
+
+Output:
+sharepoint/solution/digicom-sow-tool.sppkg
