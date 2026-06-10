@@ -1,389 +1,519 @@
 # Digicom SOW Tool — SPFx Web Part
 
-An internal SharePoint Framework (SPFx) web part for Digicom that turns the Statement of Work process into a shared living project record. Lives natively inside Microsoft SharePoint — no external hosting, no separate login, no Azure Static Web Apps required.
+A custom **SharePoint Framework (SPFx)** React web part built for Digicom to manage projects, track pipeline stages, log activities, and automatically generate Statements of Work (SOW).
+
+The solution runs natively inside **Microsoft SharePoint**, providing a centralized project management platform without requiring external hosting or separate authentication systems.
 
 ---
 
-## What It Does
+## ✨ Features
 
-- Creates and manages projects across 5 stages — Sales, Design, Site Survey, Install, Service
-- Logs notes, decisions, observations into a running timeline per project
-- Generates Statement of Work documents — export as PDF or Word DOCX
-- All data stored in SharePoint Lists via Microsoft Graph API
-- Authentication handled entirely by SharePoint — staff use existing M365 login
+### 📊 Project Dashboard
 
----
+* View all projects organized by pipeline stage:
 
-## Tech Stack
+  * Sales
+  * Design
+  * Site Survey
+  * Install
+  * Service
+* Real-time search and sorting capabilities.
 
-| Technology | Purpose |
-|---|---|
-| SharePoint Framework (SPFx) 1.20 | Web part framework |
-| React 17 | UI components |
-| TypeScript 4.7 | Type safety |
-| Microsoft Graph JS SDK | SharePoint data operations |
-| docx library | Word DOCX generation |
-| dompurify | XSS sanitisation |
-| Gulp | Build system |
+### 🔄 Stage Tracking
 
----
+* Interactive project pipeline progress bar.
+* Automatic timeline logging whenever a project stage changes.
 
-## Prerequisites — Install These First
+### 📁 Project Details Management
 
-### 1. Node.js 18.x (strictly required)
+Manage:
 
-SPFx 1.20 requires Node 18 exactly — do not use Node 20 or 24.
+* Client expectations
+* Project context
+* Room types
+* Key contacts
+* Project metadata
 
-Download: https://nodejs.org/en/download
+### 📝 Project Log
 
-Verify:
-node --version
-Must show: `v18.x.x`
+* Complete project activity timeline.
+* Notes and update tracking.
+* Quick Capture checklists.
+* Historical stage change records.
 
----
+### 📸 Photo Integration
 
-### 2. NVM for Windows (recommended for managing Node versions)
+* Direct integration with SharePoint Document Libraries.
+* Photos organized automatically by Project Number.
 
-Download: https://github.com/coreybutler/nvm-windows/releases
+### 📄 SOW Generator
 
-Install Node 18.20.8 via NVM:
-nvm install 18.20.8
-nvm use 18.20.8
+Generate professional Statements of Work directly from project data.
 
-Verify:
-node --version
-npm --version
-Must show: `v18.20.8` and `10.x.x`
+Supported outputs:
 
----
+* Microsoft Word (.docx)
+* Print-ready PDF
 
-### 3. Global SPFx Tools
+### 🔒 Enterprise Security
 
-Run these one by one:
-npm install -g gulp-cli
-npm install -g yo
-npm install -g @microsoft/generator-sharepoint
-
-Verify:
-gulp --version
-yo --version
+* DOMPurify-based XSS protection
+* ETag conflict detection
+* 15-minute inactivity auto logout
+* SharePoint/Microsoft 365 authentication
 
 ---
 
-### 4. Git
+# 🛠 Prerequisites
 
-Download: https://git-scm.com/downloads
+## Required Software
 
-Verify:
-git --version
+| Tool            | Version            |
+| --------------- | ------------------ |
+| Node.js         | 18.20.8 (Required) |
+| NVM for Windows | Latest             |
+| Git             | Latest             |
+| VS Code         | Latest             |
 
----
+### Install Global SPFx Tooling
 
-### 5. Visual Studio Code (recommended)
-
-Download: https://code.visualstudio.com
-
----
-
-## Getting Started — Local Development
-
-### Step 1 — Clone the Repository
-git clone https://github.com/ManojSinghBisht31072004/digicom-sow-tool-spfx.git
-cd digicom-sow-tool-spfx\digicom-spfx
-
----
-
-### Step 2 — Install Dependencies
-npm install
-
-This installs all packages including:
-- @microsoft/microsoft-graph-client
-- docx
-- dompurify
-- xlsx
-
----
-
-### Step 3 — Trust Development Certificate
-
-Run once on first setup:
-npx gulp trust-dev-cert
-
-This installs a localhost SSL certificate into Windows certificate store — required for SPFx to serve files securely to SharePoint.
-
----
-
-### Step 4 — Configure SharePoint Connection
-
-Open `src/graph/projectsApi.js` and update these values with your SharePoint details:
-
-```javascript
-const SITE_ID = 'your-tenant.sharepoint.com,site-guid,web-guid'
-const PROJECTS_LIST_ID = 'your-projects-list-id'
-const NOTES_LIST_ID = 'your-notes-list-id'
-const LOCATIONS_LIST_ID = 'your-locations-list-id'
+```bash
+npm install -g gulp-cli yo @microsoft/generator-sharepoint
 ```
 
-**How to get these values:**
+---
 
-**SITE_ID:**
-https://graph.microsoft.com/v1.0/sites/your-tenant.sharepoint.com:/sites/your-site
-Call this URL when logged in — it returns the full site ID.
+# 📋 SharePoint Backend Requirements
 
-**LIST IDs:**
-
-Go to your SharePoint site
-Open the list (SOW Projects, SOW Notes, SOW Locations)
-Click Settings gear → List Settings
-The URL contains the list ID:
-.../_layouts/15/listedit.aspx?List={YOUR-LIST-ID}
-
+Create the following SharePoint Lists before using the application.
 
 ---
 
-### Step 5 — Start Development Server
+## List: SOW Projects
 
-Set Node memory limit first (required for large bundle):
-$env:NODE_OPTIONS="--max-old-space-size=8192"
+| Column        | Type                                            |
+| ------------- | ----------------------------------------------- |
+| Title         | Single line of text                             |
+| ProjectNumber | Single line of text (Indexed, Unique, Required) |
+| Client        | Single line of text                             |
+| Stage         | Choice                                          |
+| RoomType      | Choice                                          |
+| ProjectType   | Choice                                          |
+| ProjectDate   | Date                                            |
+| ProjectFields | Multiple lines of text                          |
 
-Then start:
-gulp serve --nobrowser
+### Stage Choices
 
-Wait for terminal to show:
-Finished subtask 'webpack'
-Server started https://localhost:4321
+* Sales
+* Design
+* Site Survey
+* Install
+* Service
 
----
+### RoomType Choices
 
-### Step 6 — Open SharePoint Workbench
+* Council
+* Boardroom
+* Auditorium
+* Training
 
-Copy this URL into your browser — replace `your-tenant` with your actual tenant name:
-https://your-tenant.sharepoint.com/_layouts/15/workbench.aspx?debug=true&noredir=true&debugManifestsFile=https://localhost:4321/temp/manifests.js
+### ProjectType Choices
 
-**For Digicom/ScriptGuru:**
-https://scriptguru.sharepoint.com/_layouts/15/workbench.aspx?debug=true&noredir=true&debugManifestsFile=https://localhost:4321/temp/manifests.js
-
----
-
-### Step 7 — Add Web Part to Workbench
-
-Click the + button on the left side of the workbench
-Search for: SowTool
-Click it to add to the page
-Your app loads inside SharePoint
-
-
----
-
-## How the Workbench URL Works
-
-The workbench URL has three parts:
-https://scriptguru.sharepoint.com        ← your SharePoint tenant
-/_layouts/15/workbench.aspx              ← SPFx testing page (same for all tenants)
-?debug=true&noredir=true                 ← enables debug mode
-&debugManifestsFile=https://localhost:4321/temp/manifests.js  ← points to your local dev server
-
-The `debugManifestsFile` tells SharePoint to load your web part from your local machine instead of the App Catalog. This only works while `gulp serve` is running.
+* Supply & Install
+* Labour Only
+* De-rig / Re-rig
+* Other
 
 ---
 
-## SharePoint Lists — Required Setup
+## List: SOW Notes
 
-Three lists must exist in your SharePoint site before the app works.
-
-### List 1 — SOW Projects
-
-| Column | Type |
-|---|---|
-| Title | Single line of text |
-| ProjectNumber | Single line of text — Indexed, Required, Unique |
-| Client | Single line of text — Indexed |
-| Stage | Choice — Sales, Design, Site Survey, Install, Service |
-| RoomType | Choice — Council, Boardroom, Auditorium, Training |
-| ProjectType | Choice — Supply & Install, Labour Only, De-rig / Re-rig, Other |
-| ProjectDate | Date |
-| ProjectFields | Multiple lines of text |
-
-### List 2 — SOW Notes
-
-| Column | Type |
-|---|---|
-| Title | Single line of text |
-| Project | Lookup → SOW Projects — Indexed |
-| NoteType | Choice — Note, Client said, Flag, Timeline, Equipment, Site note, Decision, Action, Stage change |
-| Stage | Choice — Sales, Design, Site Survey, Install, Service |
-| Author | Person or Group |
+| Column   | Type                   |
+| -------- | ---------------------- |
+| Title    | Single line of text    |
+| Project  | Lookup → SOW Projects  |
+| NoteType | Choice                 |
+| Stage    | Choice                 |
+| Author   | Person or Group        |
 | NoteText | Multiple lines of text |
-| Logged | Date and Time |
+| Logged   | Date & Time            |
 
-### List 3 — SOW Locations
+### NoteType Choices
 
-| Column | Type |
-|---|---|
-| Title | Single line of text |
-| Project | Lookup → SOW Projects — Indexed |
+* Note
+* Client Said
+* Flag
+* Timeline
+* Equipment
+* Site Note
+* Decision
+* Action
+* Stage Change
+
+---
+
+## List: SOW Locations
+
+| Column       | Type                   |
+| ------------ | ---------------------- |
+| Title        | Single line of text    |
+| Project      | Lookup → SOW Projects  |
 | LocationData | Multiple lines of text |
 
-### Photo Library
+---
 
-Create a Document Library named `ProjectPhotos` in your SharePoint site. One folder per project will be created automatically named by ProjectNumber.
+## Document Library
+
+### ProjectPhotos
+
+Create a SharePoint Document Library named:
+
+```text
+ProjectPhotos
+```
+
+Folder names inside the library should match project numbers.
+
+Example:
+
+```text
+ProjectPhotos/
+├── DIG-001/
+├── DIG-002/
+├── DIG-003/
+```
 
 ---
 
-## Production Deployment
+# 🚀 Local Development Setup
 
-### Step 1 — Production Build
+## 1. Set Node Version
+
+```powershell
+nvm install 18.20.8
+nvm use 18.20.8
+node --version
+```
+
+Expected output:
+
+```text
+v18.20.8
+```
+
+---
+
+## 2. Clone Repository
+
+```bash
+git clone https://github.com/ManojSinghBisht31072004/digicom-sow-tool-spfx.git
+
+cd digicom-sow-tool-spfx/digicom-spfx
+```
+
+---
+
+## 3. Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 4. Configure SharePoint Environment
+
+Update:
+
+```javascript
+src/graph/projectsApi.js
+```
+
+with your environment values:
+
+```javascript
+const SITE_ID = 'your-tenant.sharepoint.com,site-guid,web-guid';
+
+const PROJECTS_LIST_ID = 'your-projects-list-id';
+
+const NOTES_LIST_ID = 'your-notes-list-id';
+
+const LOCATIONS_LIST_ID = 'your-locations-list-id';
+```
+
+---
+
+## 5. Trust Development Certificate
+
+```bash
+npx gulp trust-dev-cert
+```
+
+---
+
+## 6. Start Development Server
+
+```powershell
+$env:UV_THREADPOOL_SIZE=64
+
+$env:NODE_OPTIONS="--max-old-space-size=8192"
+
+gulp serve --nobrowser --nolint
+```
+
+Expected output:
+
+```text
+Server started https://localhost:4321
+```
+
+---
+
+## 7. Trust Localhost Certificate
+
+Open:
+
+```text
+https://localhost:4321/temp/manifests.js
+```
+
+Select:
+
+```text
+Advanced → Proceed to localhost
+```
+
+If JavaScript content appears, setup is complete.
+
+---
+
+## 8. Open SharePoint Workbench
+
+```text
+https://yourtenant.sharepoint.com/_layouts/15/workbench.aspx?debug=true&noredir=true&debugManifestsFile=https://localhost:4321/temp/manifests.js
+```
+
+---
+
+# 📦 Production Deployment
+
+## Build Production Package
+
+```powershell
+gulp clean
+
+$env:NODE_OPTIONS="--max-old-space-size=8192"
+
+gulp bundle --ship
+
+gulp package-solution --ship
+```
+
+Output:
+
+```text
+sharepoint/solution/digicom-sow-tool.sppkg
+```
+
+---
+
+## Deploy to SharePoint
+
+1. Open SharePoint Admin Center.
+2. Navigate to:
+
+```text
+Apps → App Catalog → Apps for SharePoint
+```
+
+3. Upload:
+
+```text
+digicom-sow-tool.sppkg
+```
+
+4. Select:
+
+```text
+Make available to all sites
+```
+
+5. Click:
+
+```text
+Deploy
+```
+
+---
+
+# 🌿 Git Workflow
+
+## Branch Structure
+
+| Branch      | Purpose             |
+| ----------- | ------------------- |
+| main        | Production releases |
+| development | Active development  |
+| backup      | Recovery snapshots  |
+
+---
+
+## Daily Development Workflow
+
+```bash
+git checkout development
+
+git add .
+
+git commit -m "feat: describe modification"
+
+git push origin development
+```
+
+---
+
+# 📂 Project Structure
+
+```text
+digicom-spfx/
+│
+├── config/
+│   ├── package-solution.json
+│   ├── serve.json
+│   └── write-manifests.json
+│
+├── src/
+│   ├── index.ts
+│   ├── App.jsx
+│
+│   ├── graph/
+│   │   ├── graphClient.js
+│   │   └── projectsApi.js
+│
+│   ├── hooks/
+│   │   ├── useProjects.js
+│   │   ├── useNotes.js
+│   │   └── useInactivityTimer.js
+│
+│   ├── utils/
+│   │   ├── sanitise.js
+│   │   ├── projectFields.js
+│   │   ├── sowGenerator.js
+│   │   └── formatDate.js
+│
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── ProjectList.jsx
+│   │   ├── ProjectCard.jsx
+│   │
+│   └── tabs/
+│       ├── DetailsTab.jsx
+│       ├── ProjectLogTab.jsx
+│       └── GenerateSOWTab.jsx
+│
+├── webparts/
+│   └── sowTool/
+│       ├── SowToolWebPart.ts
+│       └── SowToolWebPart.manifest.json
+│
+└── sharepoint/
+    └── solution/
+```
+
+---
+
+# 🛠 Troubleshooting
+
+| Problem              | Cause                          | Solution                   |
+| -------------------- | ------------------------------ | -------------------------- |
+| Heap Out Of Memory   | Node memory limit              | Increase NODE_OPTIONS      |
+| Build Stuck          | ESLint timeout                 | Use `--nolint`             |
+| Certificate Errors   | Missing dev certificate        | Run `gulp trust-dev-cert`  |
+| Debug Manifest Error | Dev server not running         | Start `gulp serve`         |
+| Blank Screen         | Graph/List configuration issue | Verify List IDs and schema |
+
+---
+
+# 🛡 Security Controls
+
+### Authentication
+
+Uses the current SharePoint/Microsoft 365 session.
+
+No:
+
+* Client secrets
+* Static tokens
+* External authentication servers
+
+### XSS Protection
+
+```text
+DOMPurify
+```
+
+sanitizes all user-entered content before rendering.
+
+### Data Integrity
+
+ETag validation prevents concurrent update overwrites and protects project data consistency.
+
+### Session Protection
+
+Automatic logout after:
+
+```text
+15 minutes of inactivity
+```
+
+---
+
+# 🚀 Technology Stack
+
+| Category            | Technology          |
+| ------------------- | ------------------- |
+| Framework           | SPFx 1.20           |
+| Frontend            | React 17            |
+| Language            | TypeScript 4.7      |
+| API Layer           | Microsoft Graph SDK |
+| Document Generation | docx                |
+| Platform            | SharePoint Online   |
+| Authentication      | Microsoft 365       |
+
+---
+
+# 👥 Maintainer
+
+**ScriptGuru Digital Solutions**
+
+Built for Digicom.
+
+All application data remains within the organization's Microsoft 365 tenant and is protected by:
+
+* SharePoint Permissions
+* Microsoft 365 Security Controls
+* Version History
+* Recycle Bin Recovery
+* Tenant Governance Policies
+
+
+*Build Commands
+*Development
+*cd D:\Projects\Digicom-SPFx\digicom-spfx
+
+nvm use 18.20.8
+
+$env:UV_THREADPOOL_SIZE=64
+$env:NODE_OPTIONS="--max-old-space-size=8192"
+gulp serve --nobrowser --nolint
+
+Workbench URL
+https://scriptguru.sharepoint.com/_layouts/15/workbench.aspx?debug=true&noredir=true&debugManifestsFile=https://localhost:4321/temp/manifests.js
+
+Production Build
 $env:NODE_OPTIONS="--max-old-space-size=8192"
 gulp bundle --ship
 gulp package-solution --ship
 
-This creates:
+Output:
 sharepoint/solution/digicom-sow-tool.sppkg
-
-### Step 2 — Upload to App Catalog
-
-Go to SharePoint Admin Centre:
-https://your-tenant-admin.sharepoint.com
-Apps → App Catalog → Apps for SharePoint
-Upload digicom-sow-tool.sppkg
-Check "Make available to all sites"
-Click Deploy
-
-
-### Step 3 — Add to SharePoint Page
-
-Go to your SharePoint site
-Click New → Page
-Name it: Project Thread
-Click + → search SowTool
-Add web part → resize to full width
-Click Publish
-
-
-### Step 4 — Add to Navigation
-
-Edit SharePoint site navigation
-Add link → Project Thread page URL
-Label: Project Thread
-Save
-
-
----
-
-## Branch Structure
-
-| Branch | Purpose |
-|---|---|
-| main | Stable production code |
-| development | Active development work |
-| backup | Safety snapshot before major changes |
-
-### Daily Workflow
-git checkout development
-git add .
-git commit -m "describe your change"
-git push
-
-### Before Big Changes
-git checkout backup
-git merge development
-git push
-git checkout development
-
-### Deploy to Production
-git checkout main
-git merge development
-git push
-git checkout development
-
----
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `heap out of memory` | Run `$env:NODE_OPTIONS="--max-old-space-size=8192"` before gulp serve |
-| `No development certificate found` | Run `npx gulp trust-dev-cert` |
-| `Cannot find module` errors | Run `npm install` |
-| Web part not showing in workbench | Check terminal for tsc errors — fix TypeScript errors first |
-| Blank white area after adding web part | Press F12 → Console → share error |
-| `moduleResolution bundler` error | Use `node` not `bundler` in tsconfig.json — SPFx uses TypeScript 4.7 |
-| App crashes on Photos tab | PhotoGallery component missing — use folder link instead |
-| `gulp serve` port conflict | Another process using 4321 — restart terminal |
-
----
-
-## Security
-
-- Authentication handled by SharePoint session — no MSAL, no tokens in code
-- XSS sanitisation via DOMPurify on all rendered SharePoint data
-- ETag/If-Match on all update calls — prevents concurrent write conflicts
-- Delegated permissions only — app acts as signed-in user
-- Auto logout after 15 minutes inactivity
-- No client secrets anywhere in code
-
----
-
-## 📂 Project Directory Structure
-
-```text
-digicom-spfx/
-├── config/
-│   ├── package-solution.json    # Application packaging metadata & solution configuration
-│   ├── serve.json               # Local development server and secure port settings
-│   └── tsconfig.json            # TypeScript rules configured for SPFx compatibility
-├── src/
-│   ├── index.ts                 # Main build entry point
-│   ├── App.jsx                  # Root React application shell layout bridging SPFx context
-│   ├── graph/
-│   │   ├── graphClient.js       # MSGraphClientFactory implementation (No client secrets)
-│   │   └── projectsApi.js       # List ID handlers mapping CRUD database actions
-│   ├── hooks/
-│   │   ├── useProjects.js       # Global state manager for SOW Projects tracking records
-│   │   ├── useNotes.js          # Live tracking hook for timeline annotations
-│   │   └── useInactivityTimer.js # 15-minute background session auto-logout logic
-│   ├── utils/
-│   │   ├── sanitise.js          # DOMPurify cross-site scripting (XSS) prevention wrapper
-│   │   ├── projectFields.js     # Serialization and ETag handlers for deep custom configurations
-│   │   ├── sowGenerator.js      # Document export macro compiling active record nodes
-│   │   └── formatDate.js       # Timestamp helper managing project metadata arrays
-│   ├── components/
-│   │   ├── Header.jsx           # Global header containing active profile data & controls
-│   │   ├── ProjectList.jsx      # Dynamic layout container mapping status lanes
-│   │   ├── ProjectCard.jsx      # Project snapshot interface with note counter metrics
-│   │   ├── NewProjectModal.jsx  # Initialization form setting phase defaults
-│   │   ├── ProjectDetail.jsx    # Primary tab container routing configuration modules
-│   │   ├── StageProgressBar.jsx # Horizontal lifecycle stepper progress indicator
-│   │   ├── tabs/
-│   │   │   ├── DetailsTab.jsx   # Data mapping pane syncing fields to target schemas
-│   │   │   ├── ProjectLogTab.jsx # Communication logging panel rendering active tasks
-│   │   │   └── GenerateSOWTab.jsx # Print manager hosting DOCX/XLSX export triggers
-│   │   ├── notes/
-│   │   │   ├── NoteInput.jsx    # Post composition container routing context pills
-│   │   │   ├── NoteTimeline.jsx # Vertical log stream sorting records newest first
-│   │   │   ├── NoteItem.jsx     # Individual text layout with automated trace formatting
-│   │   │   └── QuickCapture.jsx # Contextual informational banners matched to stages
-│   │   └── details/
-│   │       ├── ProjectTypeSelector.jsx # Grid matrix toggle group handling parameter routing
-│   │       ├── ClientExpectations.jsx # Text grid binding parameters explicitly for SALES
-│   │       ├── ProjectContext.jsx # Scope matrix aggregating delivery parameters
-│   │       ├── ProjectDetailsForm.jsx # Standard metadata handler editing names and roots
-│   │       └── KeyContacts.jsx  # 2x2 grid saving stakeholder directory pairings
-│   ├── styles/
-│   │   └── main.css             # Main styling interface layer
-│   └── webparts/
-│       └── sowTool/
-│           ├── SowToolWebPart.ts # Primary web part mounting class execution root
-│           └── SowToolWebPart.manifest.json # Component permissions & workspace schemas
-└── sharepoint/
-    └── solution/
-        └── digicom-sow-tool.sppkg  # Distribution-ready deployment package
-```
-
-## Maintainer
-
-Built for Digicom by ScriptGuru Digital Solutions.
-
-For support contact your SharePoint administrator or IT team.
-
-Data is stored in SharePoint Lists — backed up by SharePoint version history, Recycle Bin and tenant backup. Migration path to Microsoft Dataverse available if project volume grows significantly.
