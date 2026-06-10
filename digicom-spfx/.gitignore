@@ -3,6 +3,10 @@ logs
 *.log
 npm-debug.log*
 
+#.env file
+.env
+*.env
+
 # Dependency directories
 node_modules
 
