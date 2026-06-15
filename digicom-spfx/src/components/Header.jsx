@@ -1,5 +1,5 @@
-import React from 'react'
-import { sanitise } from '../utils/sanitise'
+import React from "react";
+import { sanitise } from "../utils/sanitise";
 
 export default function Header({ account }) {
   return (
@@ -10,11 +10,11 @@ export default function Header({ account }) {
         <span className="header-title">Project Thread</span>
       </div>
       <div className="header-right">
-        <span className="header-user">{sanitise(account?.name || '')}</span>
-        <button className="btn-logout" onClick={() => window.location.href = '/'}>
+        <span className="header-user">{sanitise(account?.name || "")}</span>
+        {/* <button className="btn-logout" onClick={() => window.location.href = '/'}>
           Sign out
-        </button>
+        </button> */}
       </div>
     </header>
-  )
+  );
 }

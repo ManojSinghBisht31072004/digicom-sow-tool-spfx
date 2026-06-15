@@ -1,0 +1,31 @@
+.app .hiddenInput {
+  display: none;
+}
+
+.app .uploadContainer {
+  margin-bottom: 16px;
+}
+
+.app .photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 120px);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.app .photoImage {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+
+.app .photoImage:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border-color: var(--orange);
+}

@@ -92,7 +92,7 @@ export default function NewProjectModal({ account, listConfig, onClose, onCreate
         <div className="modal-footer">
           <button className="btn-secondary" onClick={onClose}>Cancel</button>
           <button className="btn-primary" onClick={handleCreate} disabled={saving}>
-            {saving ? 'Creating...' : 'Create Project'}
+            {saving ? 'Creating...' : 'Create Project by mn'}
           </button>
         </div>
       </div>

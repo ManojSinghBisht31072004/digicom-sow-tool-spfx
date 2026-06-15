@@ -15,6 +15,7 @@ export interface ISowToolWebPartProps {
   projectsListId: string;
   notesListId: string;
   locationsListId: string;
+  photosDriveId: string;
 }
 
 export interface ISowToolReactProps {
@@ -24,26 +25,25 @@ export interface ISowToolReactProps {
     projectsListId: string;
     notesListId: string;
     locationsListId: string;
+    photosDriveId: string;
   };
 }
 
 export default class SowToolWebPart extends BaseClientSideWebPart<ISowToolWebPartProps> {
   // 2. Mounts your React App component into the SharePoint DOM
-public render(): void {
-  const element: React.ReactElement = React.createElement(
-    App,
-    {
+  public render(): void {
+    const element: React.ReactElement = React.createElement(App, {
       context: this.context,
       graphClientFactory: this.context.msGraphClientFactory,
       siteId: this.properties.siteId,
       projectsListId: this.properties.projectsListId,
       notesListId: this.properties.notesListId,
-      locationsListId: this.properties.locationsListId
-    }
-  );
+      locationsListId: this.properties.locationsListId,
+      photosDriveId: this.properties.photosDriveId,
+    });
 
-  ReactDom.render(element, this.domElement);
-}
+    ReactDom.render(element, this.domElement);
+  }
 
   // 3. Cleans up the React component when the web part is removed
   protected onDispose(): void {
@@ -83,6 +83,10 @@ public render(): void {
                 PropertyPaneTextField("locationsListId", {
                   label: "SOW Locations List ID",
                   description: "GUID from List Settings URL",
+                }),
+                PropertyPaneTextField("photosDriveId", {
+                  label: "Photos Drive ID",
+                  description: "Graph API Drive ID where photos are saved",
                 }),
               ],
             },

@@ -956,3 +956,34 @@
   .app .project-cards { grid-template-columns: 1fr; }
   .app .sow-actions { flex-direction: column; }
 }
+
+/* ─── Photo Upload ──────────────────────────────────────── */
+.app .photo-upload-container {
+  margin-bottom: 1.25rem;
+}
+
+.app .hidden-input {
+  display: none;
+}
+
+.app .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 120px);
+  gap: 0.875rem;
+  margin-top: 1.25rem;
+}
+
+.app .photo-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.app .photo-image:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border-color: var(--orange);
+}

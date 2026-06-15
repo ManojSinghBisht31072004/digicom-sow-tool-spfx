@@ -10,6 +10,7 @@ import DetailsTab from "./tabs/DetailsTab";
 import ProjectLogTab from "./tabs/ProjectLogTab";
 import GenerateSOWTab from "./tabs/GenerateSOWTab";
 import { sanitise } from "../utils/sanitise";
+import PhotosTab from "./PhotosTab";
 
 const TABS = [
   { key: "details", label: "Details" },
@@ -56,14 +57,19 @@ export default function ProjectDetail({
       { Stage: newStage },
       project["@odata.etag"],
     );
-    await createNote(siteId, notesListId, {
-      Title: "Stage change",
-      ProjectLookupId: parseInt(projectId),
-      NoteType: "Stage change",
-      Stage: newStage,
-      NoteText: "Stage moved from " + oldStage + " to " + newStage,
-      Logged: new Date().toISOString(),
-    });
+
+    try {
+      await createNote(siteId, notesListId, {
+        Title: "Stage change",
+        ProjectLookupId: parseInt(projectId), // Update this if your internal name is different (e.g., ProjectIdLookupId)
+        NoteType: "Stage change",
+        Stage: newStage,
+        NoteText: "Stage moved from " + oldStage + " to " + newStage,
+        Logged: new Date().toISOString(),
+      });
+    } catch (e) {
+      console.error("Failed to log stage change note:", e);
+    }
     await load();
   }
 
@@ -134,22 +140,13 @@ export default function ProjectDetail({
               per project.
             </p>
 
-            <a
-              href={
-                "https://scriptguru.sharepoint.com/sites/your-site/ProjectPhotos/" +
-                sanitise(f.ProjectNumber || "")
-              }
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary"
-              style={{
-                display: "inline-block",
-                marginTop: "1rem",
-                textDecoration: "none",
-              }}
-            >
-              Open Photo Folder in SharePoint
-            </a>
+            <PhotosTab
+              graphClient={listConfig.graphClient || ""}
+              siteId={siteId || ""}
+              photosDriveId={listConfig.photosDriveId || ""}
+              projectNumber={f.ProjectNumber || ""}
+              projectName={f.Title || ""}
+            />
           </div>
         )}
         {activeTab === "log" && (
